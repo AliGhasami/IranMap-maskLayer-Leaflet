@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>نقشه ایران با ماسک</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+</head>
+<body>
+    <div id="map" style="width: 600px; height: 400px;"></div>
+    <script>
+        // ایجاد نقشه
+        var map = L.map('map').setView([32.4279, 53.6880], 5);
+
+        // اضافه کردن لایه OpenStreetMap
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        }).addTo(map);
+
+        // تعریف یک چندضلعی بزرگ که کل دنیا را پوشش می‌دهد
+        var worldMask = [
+            [[-90, -180], [-90, 180], [90, 180], [90, -180], [-90, -180]]  // محدوده کل نقشه
+        ];
+
+        // اینجا فایل GeoJSON مرزهای ایران را اضافه کنید
+        var iranGeoJSON = {};  // از فایل GeoJSON برای مرزهای ایران استفاده کنید
+
+        // اضافه کردن چندضلعی بزرگ به نقشه (برای ماسک)
+        L.polygon(worldMask, {
+            color: 'black',  // رنگ ماسک
+            fillColor: 'black',
+            fillOpacity: 0.7,
+            stroke: false  // بدون خط مرزی
+        }).addTo(map);
+
+        // اضافه کردن مرزهای ایران
+        L.geoJSON(iranGeoJSON, {
+            style: function (feature) {
+                return {
+                    color: 'blue',  // رنگ مرزهای ایران
+                    weight: 2,
+                    fillColor: 'transparent',
+                    fillOpacity: 0  // بدون پر کردن داخل ایران
+                };
+            }
+        }).addTo(map);
+    </script>
+</body>
+</html>

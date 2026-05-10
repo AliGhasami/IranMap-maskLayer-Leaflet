@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Leaflet Mask Layer Example</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet-tilelayer-mask/Leaflet.TileLayer.Mask.js"></script>
+</head>
+<body>
+    <div id="map" style="height: 500px;"></div>
+    <script>
+        // ایجاد نقشه
+        var map = L.map('map').setView([35.6892, 51.3890], 5); // ایران
+
+        // لایه Tile اصلی برای کل نقشه
+        var baseLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+
+        // تعریف مختصات ایران برای ماسک (محدوده کشور ایران)
+        var iranMaskCoordinates = [[
+            [39, 44], [29, 44], [29, 63], [39, 63]
+        ]];
+
+        // لایه Tile متفاوت برای ایران
+        var iranLayer = L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+            attribution: '&copy; CartoDB'
+        });
+
+        // اعمال ماسک برای ایران
+        L.TileLayer.Mask(iranLayer, {
+            maskCoords: iranMaskCoordinates
+        }).addTo(map);
+    </script>
+</body>
+</html>
